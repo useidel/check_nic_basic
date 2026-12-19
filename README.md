@@ -11,7 +11,7 @@ $ ./check_nic_basic.sh
  This plugin will perform 2 basic checks of a given NIC.
 
 
- Usage: check_nic_basic.sh -<h|n>
+ Usage: check_nic_basic.sh -h | -n <NIC>
 
    -n: NIC
    -h: print this help
