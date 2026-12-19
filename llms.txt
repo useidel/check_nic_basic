@@ -2,7 +2,19 @@
 
 > A Nagios/Icinga plugin for basic network-interface checks.
 
-The shell plugin checks whether a specified NIC is present in the interface list and whether it has an IPv4 address assigned.
+The plugin is a POSIX `sh` script (Linux and BSD) that uses `ifconfig` to check whether a specified NIC is present in the interface list, whether it is up, and whether it has an IPv4 address assigned.
+
+## Usage
+
+- `check_nic_basic.sh -n <NIC>`: check the given interface, e.g. `-n eth0`
+- `check_nic_basic.sh -h`: print the help text
+
+## Results
+
+- OK (0): the interface exists, is up and has an IPv4 address; the address is included in the output
+- WARNING (1): the interface exists and is up but has no IPv4 address
+- CRITICAL (2): the interface does not exist or is not up
+- UNKNOWN (3): no or invalid arguments, `-h`, or `ifconfig` not found
 
 ## Repository overview
 
